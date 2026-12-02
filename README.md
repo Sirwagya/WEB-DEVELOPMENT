@@ -1,73 +1,46 @@
-# WEB-DEVELOPMENT
+# WEB_DEVELOPMENT
 
-This repository is used for my college web development classes and daily assignments.
-It keeps each class exercise, question, and practice task organized by date so the
-work is easy to track, review, and submit.
+This repository consolidates all projects and class exercises from the repository's Git branches into dedicated, descriptively named folders on `main`, with full documentation for each project.
 
-## What is in this repo
+> [!NOTE]
+> All original Git branches (`master`, `project`, `student-management-api`, `lab1`, `twilio`) remain intact in Git history.
 
-- Daily class assignments and lab work
-- Question-wise React practice tasks
-- Small component experiments and exercises
-- Shared Vite + React setup for running the assignments locally
+## Projects Overview
 
-## Project Structure
+| Folder | Source Branch | Description | Tech Stack |
+| :--- | :--- | :--- | :--- |
+| [`react-class-assignments/`](./react-class-assignments/README.md) | `master` | React class assignments (dated July–August) + initial Express/MongoDB backend | React 19, Vite, Tailwind CSS, React Router, Express 5, MongoDB |
+| [`auth-rbac-fullstack/`](./auth-rbac-fullstack/README.md) | `project` | Modular full-stack Authentication & Role-Based Access Control (RBAC) app with JWT & password reset via email | Express 5, MongoDB/Mongoose, JWT, bcryptjs, Nodemailer, React 19, Vite |
+| [`auth-twilio-otp/`](./auth-twilio-otp/README.md) | `twilio` | Full-stack Auth app extended with Twilio SMS OTP route (`/send-otp`) | Express 5, Twilio SDK, JWT, bcryptjs, Nodemailer, React 19, Vite |
+| [`student-management-api/`](./student-management-api/README.md) | `student-management-api` | Student Management REST API (sign-up, sign-in, list, search by ID or course) + React auth UI | Express 5, MongoDB/Mongoose, JWT, bcryptjs, React 19, Vite |
+| [`express-user-lab/`](./express-user-lab/README.md) | `lab1` | Minimal Express lab exercise (`POST /user`) + React auth UI | Express 5, CORS, React 19, Vite |
+
+## Repository Structure
 
 ```text
-src/
-	App.jsx
-	main.jsx
-	index.css
-	Classes/
-		28 JUL /
-			Assignment/
-				Question-1/
-				Question-3/
-				Question-4 /
-		30 JUL /
-			react-router-dom/
+WEB_DEVELOPMENT/
+├── README.md                    # Repository overview (this file)
+├── react-class-assignments/     # Class assignments & early backend (branch: master)
+├── auth-rbac-fullstack/         # Modular Auth + RBAC + Email Reset app (branch: project)
+├── auth-twilio-otp/             # Auth app + Twilio SMS OTP integration (branch: twilio)
+├── student-management-api/      # Student CRUD/auth API + frontend (branch: student-management-api)
+└── express-user-lab/            # Minimal Express POST /user lab (branch: lab1)
 ```
 
-Each question folder usually contains:
+## Quick Start
 
-- `App.jsx` for the solution
-- `Q#.md` for the problem statement
-- `Components/` when the exercise is split into smaller parts
-
-## Getting Started
-
-Install dependencies:
+Each project folder is self-contained with its own `package.json` (and `BackendJS/` / `frontend/` subdirectories where applicable). `node_modules` are excluded from the repository—install dependencies inside the project you want to run:
 
 ```bash
+# Example: running the modular auth project
+cd auth-rbac-fullstack/BackendJS
 npm install
-```
+npm run dev
 
-Run the development server:
-
-```bash
+# In a separate terminal, start its frontend
+cd auth-rbac-fullstack/frontend
+npm install
 npm run dev
 ```
 
-Create a production build:
-
-```bash
-npm run build
-```
-
-Preview the production build:
-
-```bash
-npm run preview
-```
-
-## Working Style
-
-- Keep each assignment inside its own dated folder.
-- Follow the question name or number when naming files.
-- Use `Q#.md` files to keep the prompt alongside the solution.
-- Prefer small, focused React components when an exercise grows larger.
-
-## Notes
-
-This repo is meant to reflect the day-by-day progress of the course, so structure and
-file naming are intentionally simple and easy to scan.
+See each project's `README.md` for specific endpoints, database requirements, and configuration notes.
